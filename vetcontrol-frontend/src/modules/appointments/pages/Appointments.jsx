@@ -625,6 +625,7 @@ function AppointmentsPage() {
                                                 key={appointment.appointmentId}
                                                 appointment={appointment}
                                                 owner={false}
+                                                showOwner
                                             />
                                         ))}
                                     </div>
