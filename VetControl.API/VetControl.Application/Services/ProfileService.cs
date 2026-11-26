@@ -52,7 +52,6 @@ public class ProfileService : IProfileService
                 "Usuario no encontrado.");
         }
 
-        // El nombre general puede modificarse en todos los roles.
         user.Name = request.Name.Trim();
 
         Owner? owner = null;
@@ -68,8 +67,7 @@ public class ProfileService : IProfileService
                     "No se encontraron los datos del dueño.");
             }
 
-            // Null significa que el campo no fue enviado.
-            // Si fue enviado, se actualiza su valor.
+
             if (request.FirstName is not null)
             {
                 owner.FirstName = request.FirstName.Trim();
@@ -93,8 +91,6 @@ public class ProfileService : IProfileService
 
         await _userRepository.UpdateAsync(user);
 
-        // Owner y User pertenecen al mismo DbContext.
-        // Esta operación guarda todos los cambios pendientes.
         await _userRepository.SaveChangesAsync();
 
         return MapToResponseDto(user, owner);

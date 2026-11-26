@@ -79,11 +79,37 @@ function Vaccines() {
         return () => window.clearTimeout(timeoutId);
     }, [token, loadData]);
 
-    const overdueCount = administeredVaccines.filter(
+    const latestAdministeredVaccines = administeredVaccines.reduce(
+        (latestVaccines, administeredVaccine) => {
+            const existingVaccine = latestVaccines.find(
+                vaccine =>
+                    vaccine.petId === administeredVaccine.petId &&
+                    vaccine.vaccineId === administeredVaccine.vaccineId
+            );
+
+            if (!existingVaccine) {
+                latestVaccines.push(administeredVaccine);
+                return latestVaccines;
+            }
+
+            if (
+                new Date(administeredVaccine.applicationDate) >
+                new Date(existingVaccine.applicationDate)
+            ) {
+                const index = latestVaccines.indexOf(existingVaccine);
+                latestVaccines[index] = administeredVaccine;
+            }
+
+            return latestVaccines;
+        },
+        []
+    );
+
+    const overdueCount = latestAdministeredVaccines.filter(
         vaccine => isOverdue(vaccine.nextDueDate)
     ).length;
 
-    const activeCount = administeredVaccines.length - overdueCount;
+    const activeCount = latestAdministeredVaccines.length - overdueCount;
 
     const totalStock = vaccines.reduce(
         (total, vaccine) => total + vaccine.stock,
@@ -337,7 +363,7 @@ function Vaccines() {
                 <section className="vaccines-summary-grid">
                     <StatCard
                         title="Aplicadas"
-                        value={administeredVaccines.length}
+                        value={latestAdministeredVaccines.length}
                         color="#A3C1AD"
                         icon={<Syringe />}
                     />
@@ -368,7 +394,7 @@ function Vaccines() {
                         <div className="vaccines-panel-header">
                             <div>
                                 <h2>Vacunas aplicadas</h2>
-                                <p>{administeredVaccines.length} registro(s)</p>
+                                <p>{latestAdministeredVaccines.length} registro(s)</p>
                             </div>
                         </div>
 
@@ -376,14 +402,14 @@ function Vaccines() {
                             <p className="vaccines-empty-state">
                                 Cargando vacunas...
                             </p>
-                        ) : administeredVaccines.length === 0 ? (
+                        ) : latestAdministeredVaccines.length === 0 ? (
                             <div className="vaccines-empty-state vaccines-empty-state--center">
                                 <Syringe size={34} />
                                 <p>No hay vacunas aplicadas registradas.</p>
                             </div>
                         ) : (
                             <div className="vaccines-record-list">
-                                {administeredVaccines.map(administeredVaccine => (
+                                {latestAdministeredVaccines.map(administeredVaccine => (
                                     <VaccineCard
                                         key={administeredVaccine.administeredVaccineId}
                                         administeredVaccine={administeredVaccine}
