@@ -1,0 +1,78 @@
+name: Deploy Azure
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy-backend:
+    name: Publicar backend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obtener codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restaurar dependencias
+        run: dotnet restore VetControl.API/VetControl.API/VetControl.API.csproj
+
+      - name: Publicar backend
+        run: dotnet publish VetControl.API/VetControl.API/VetControl.API.csproj --configuration Release --output "${{ github.workspace }}/backend-publish"
+
+      - name: Iniciar sesion en Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Desplegar backend
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: VetControl-api-gvl
+          package: "${{ github.workspace }}/backend-publish"
+
+  deploy-frontend:
+    name: Publicar frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obtener codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.x"
+          cache: npm
+          cache-dependency-path: vetcontrol-frontend/package-lock.json
+
+      - name: Instalar dependencias
+        working-directory: vetcontrol-frontend
+        run: npm ci
+
+      - name: Compilar frontend
+        working-directory: vetcontrol-frontend
+        env:
+          VITE_API_URL: https://vetcontrol-api-gvl-geazepayewh3bqhe.chilecentral-01.azurewebsites.net/api
+        run: npm run build
+
+      - name: Desplegar frontend
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: vetcontrol-frontend/dist
+          output_location: ""
+          skip_app_build: true
