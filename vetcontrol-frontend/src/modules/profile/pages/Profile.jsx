@@ -11,7 +11,7 @@ import ProfileAccountStatus from "../components/ProfileAccountStatus";
 import {
     getProfile,
     updateProfile
-} from "../../../services/profileService";
+} from "../../../services/profileservice";
 
 import { useAuth } from "../../../context/AuthContext";
 

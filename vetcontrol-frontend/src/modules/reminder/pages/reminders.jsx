@@ -1,4 +1,4 @@
-import "./Reminders.css";
+import "./reminders.css";
 import { useEffect, useState } from "react";
 import { Bell, CheckCheck } from "lucide-react";
 import Layout from "../../../components/layout/Layout";
