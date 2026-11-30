@@ -8,7 +8,7 @@ import Dashboard from "./modules/dashboard/pages/Dashboard";
 import PetsPage from "./modules/pets/pages/Pets";
 import AppointmentsPage from "./modules/appointments/pages/Appointments";
 import MedicalRecords from "./modules/medical-records/pages/MedicalRecords";
-import Reminders from "./modules/reminder/pages/Reminders";
+import Reminders from "./modules/reminder/pages/reminders";
 import Vaccines from "./modules/vaccines/pages/Vaccines";
 import Profile from "./modules/profile/pages/Profile";
 import UsersPage from "./modules/users/pages/Users";
