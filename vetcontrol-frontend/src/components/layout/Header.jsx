@@ -2,14 +2,15 @@ import "./Header.css";
 
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-
+import { Menu } from "lucide-react";
 import ReminderBell from "../../modules/reminder/components/ReminderBell";
 import { useAuth } from "../../context/AuthContext";
 import { isOwner } from "../../utils/authUtils";
 
 function Header({
     title,
-    subtitle
+    subtitle,
+    onMenuClick
 }) {
 
     const location = useLocation();
@@ -120,17 +121,24 @@ function Header({
 
         <header className="header">
 
-            <div className="header-title">
+            <div className="header-left">
 
-                <h1>{currentPage.title}</h1>
+                <button type="button" className="header-menu-btn"
+                    onClick={onMenuClick} aria-label="Abrir menú">
+                    <Menu size={22} />
+                </button>
 
-                <p>{currentPage.subtitle}</p>
+                <div className="header-title">
 
-                <span>
+                    <h1>{currentPage.title}</h1>
 
-                    {date} • {time} hs
+                    <p>{currentPage.subtitle}</p>
 
-                </span>
+                    <span>
+                        {date} • {time} hs
+                    </span>
+
+                </div>
 
             </div>
 

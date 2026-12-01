@@ -69,7 +69,9 @@ const navItems = [
 
 function Sidebar({
     collapsed,
-    setCollapsed
+    setCollapsed,
+    mobileOpen,
+    onCloseMobile
 }) {
 
     const role = getUserRole();
@@ -82,14 +84,24 @@ function Sidebar({
 
     const { logout } = useAuth();
 
+    const isCollapsed = collapsed && !mobileOpen;
+
     const handleLogout = () => {
         logout();
         navigate("/");
     };
 
+    const handleMenuClick = () => {
+        if (mobileOpen) {
+            onCloseMobile();
+        } else {
+            setCollapsed(!collapsed);
+        }
+    };
+
     return (
 
-        <aside className={`sidebar ${collapsed ? "collapsed" : ""}`}>
+        <aside className={`sidebar ${isCollapsed ? "collapsed" : ""} ${mobileOpen ? "mobile-open" : ""}`}>
 
             <div>
 
@@ -98,19 +110,15 @@ function Sidebar({
                     <button
                         type="button"
                         className="collapse-btn"
-                        aria-label={
-                            collapsed
-                                ? "Expandir menú"
-                                : "Colapsar menú"
-                        }
-                        onClick={() => setCollapsed(!collapsed)}
+                        aria-label={isCollapsed ? "Expandir menú" : "Colapsar menú"}
+                        onClick={handleMenuClick}
                     >
 
                         <Menu size={22} />
 
                     </button>
 
-                    {!collapsed && (
+                    {!isCollapsed && (
 
                         <div className="sidebar-logo">
 
@@ -137,6 +145,7 @@ function Sidebar({
                                 <NavLink
                                     to={item.to}
                                     title={item.label}
+                                    onClick={onCloseMobile}
                                     className={({ isActive }) =>
                                         isActive
                                             ? "sidebar-link active"
@@ -146,7 +155,7 @@ function Sidebar({
 
                                     {item.icon}
 
-                                    {!collapsed && (
+                                    {!isCollapsed && (
 
                                         <span>
                                             {item.label}
@@ -174,7 +183,7 @@ function Sidebar({
 
                 <LogOut size={20} />
 
-                {!collapsed && (
+                {!isCollapsed && (
 
                     <span>
                         Cerrar sesión

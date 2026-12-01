@@ -214,3 +214,31 @@
 .sidebar.collapsed .logout-btn span {
     display: none;
 }
+
+.sidebar-overlay { display: none; }
+
+@media (max-width: 900px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100dvh;
+        z-index: 1100;
+        transform: translateX(-100%);
+        box-shadow: 0 0 40px rgba(0, 0, 0, .15);
+    }
+
+    .sidebar.mobile-open { transform: translateX(0); }
+
+    .sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, .45);
+        z-index: 1050;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .3s ease;
+    }
+    .sidebar-overlay.visible { opacity: 1; pointer-events: auto; }
+}
