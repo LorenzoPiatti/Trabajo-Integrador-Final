@@ -338,11 +338,6 @@
     margin: 0 auto 20px;
 }
 
-.appointments-dashboard .medical-record-grid {
-    grid-template-columns: 1fr 1fr;
-    align-items: stretch;
-}
-
 .appointments-dashboard .medical-record-list-panel,
 .appointments-dashboard .medical-record-form-panel {
     height: 100%;
@@ -607,5 +602,11 @@
 
     .appointments-confirm-actions {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 1201px) {
+    .appointments-dashboard .medical-record-grid {
+        grid-template-columns: 1fr 1fr;
     }
 }
