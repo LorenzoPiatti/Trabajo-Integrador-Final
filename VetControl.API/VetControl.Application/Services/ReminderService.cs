@@ -113,7 +113,7 @@ public class ReminderService : IReminderService
             return;
         }
 
-        if (reminderDate <= DateTime.Now)
+        if (reminderDate <= GetArgentinaNow())
         {
             return;
         }
@@ -128,7 +128,7 @@ public class ReminderService : IReminderService
                 appointment.AppointmentId,
             AdministeredVaccineId = null,
             IsRead = false,
-            CreatedAt = DateTime.Now
+            CreatedAt = GetArgentinaNow()
         };
 
         await _reminderRepository
@@ -141,7 +141,7 @@ public class ReminderService : IReminderService
     public async Task ProcessPendingAppointmentRemindersAsync()
     {
         var currentDateTime =
-            DateTime.Now;
+            GetArgentinaNow();
 
         var reminders =
             await _reminderRepository
@@ -211,7 +211,7 @@ public class ReminderService : IReminderService
     public async Task ProcessPendingVaccineRemindersAsync()
     {
         var currentDateTime =
-            DateTime.Now;
+            GetArgentinaNow();
 
         var reminders =
             await _reminderRepository
@@ -367,5 +367,20 @@ public class ReminderService : IReminderService
         return
             $"A {petName} le corresponde aplicarse " +
             $"{vaccineName} el {dueDate:dd/MM/yyyy}.";
+    }
+
+    private static DateTime GetArgentinaNow()
+    {
+        var timeZoneId = OperatingSystem.IsWindows()
+            ? "Argentina Standard Time"
+            : "America/Argentina/Cordoba";
+
+        var argentinaTimeZone =
+            TimeZoneInfo.FindSystemTimeZoneById(
+                timeZoneId);
+
+        return TimeZoneInfo.ConvertTimeFromUtc(
+            DateTime.UtcNow,
+            argentinaTimeZone);
     }
 }
