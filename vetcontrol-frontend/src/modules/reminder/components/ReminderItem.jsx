@@ -61,9 +61,8 @@ function ReminderItem({
     return (
 
         <div
-            className={`reminder-item ${
-                reminder.isRead ? "read" : "unread"
-            }`}
+            className={`reminder-item ${reminder.isRead ? "read" : "unread"
+                }`}
         >
 
             <div className="reminder-item-icon">
@@ -90,9 +89,7 @@ function ReminderItem({
 
                 <span className="reminder-item-date">
 
-                    {formatDate(
-                        reminder.createdAt || reminder.reminderDate
-                    )}
+                    {formatDate(reminder.reminderDate)}
 
                 </span>
 
